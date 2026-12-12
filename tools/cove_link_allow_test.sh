@@ -48,4 +48,11 @@ echo "ok   the stand-in is ignored without COVE_LINK_TEST=1"
 rm "$T/home/.config/mosshi/allow"
 chk allowed 100.0.0.3 "~/.config/cove-link/allow read when ~/.config/mosshi/allow is absent"
 chk refused 100.0.0.1 "...and only it"
+# The shipped example (tools/mosshi/allow.example), with the stand-in's names put in: its
+# one user and one device are admitted, nobody else
+EX=$(cd "$(dirname "$0")" && pwd)/mosshi/allow.example
+sed -e 's/you@example.com/owner@example.com/' -e 's/your-laptop/owners-air/' "$EX" > "$T/home/.config/mosshi/allow"
+chk allowed 100.0.0.1 "allow.example: its user"
+chk allowed 100.0.0.2 "allow.example: its device"
+chk refused 100.0.0.3 "allow.example: anyone else"
 echo "mosshi allow: all checks passed"

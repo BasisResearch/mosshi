@@ -1,0 +1,23 @@
+# mosshid's allowlist: who may open sessions on this machine.
+#
+# Copy this file, put your own names in, and give it to the installer:
+#   cp tools/mosshi/allow.example allow
+#   (edit allow)
+#   sh tools/mosshi/mosshid-install.sh spec/.lake/build/bin/mosshi allow "$(tailscale ip -4)"
+# The installer copies it to ~/.config/mosshi/allow unless this machine already
+# has an allowlist there. The daemon reads that file when it starts: restart
+# mosshid after editing it.
+#
+# One entry per line; anything else (like these comments) is ignored.
+#
+#   user LOGIN   every untagged device of this tailnet user: the login that
+#                `tailscale whois <the device's tailnet IP>` prints
+#   node NAME    one device by its tailnet machine name (the first part of its
+#                MagicDNS name), for a tagged device, which has no user login
+#
+# Nobody else on the tailnet is admitted: not another user's devices, not other
+# tagged devices, not a name that only starts like a listed one. With no file at
+# all, the daemon admits only the user who owns this machine's own tailnet login.
+
+user you@example.com
+node your-laptop
