@@ -1,0 +1,42 @@
+mosshi
+======
+
+Copyright 2026 Kiran Gopinathan
+
+mosshi is licensed under the Apache License 2.0; see LICENSE.
+
+Code mosshi took from elsewhere
+-------------------------------
+
+Both entries below are Kiran's own code, moved here from another repository of
+hers rather than taken from a third party. They are recorded because moved code
+should say where it came from, and because one of them is still kept byte-for-byte
+in step with its origin. docs/provenance.md is the full account;
+docs/copied-from-mochi.tsv is the per-file record, and tools/sync_check.sh checks it.
+
+vendor/mochi-core/c/mochi_fs.c
+  Source:  Mochi, https://mochi.kirancodes.me, spec/c/mochi_fs.c,
+           change 617
+  Licence: Apache-2.0, as Mochi is
+  Changes: none. The file is copied byte for byte and tools/sync_check.sh
+           fails if it stops being. mosshi calls 4 of its 8 functions
+           (docs/TCB.md, "The vendored mochi_fs.c"); the other 4 are left in
+           so the copy stays diffable against Mochi's, and the linker drops
+           them.
+
+go/cove-remote/
+  Source:  Kiran's kitty fork, branch link-l2, commit 9a78822c8,
+           directory cove/remote/ with its Go module
+  Licence: no licence notice of its own; distributed here under mosshi's.
+           It is a standalone Go module and links no code from kitty, whose
+           own licence is therefore not engaged: its only dependencies are
+           github.com/creack/pty (MIT) and golang.org/x/sys and
+           golang.org/x/term (BSD-3-Clause), none of which mosshi
+           redistributes -- go.mod and go.sum name them and the build
+           fetches them.
+  Changes: three, each in docs/provenance.md, "The deliberate divergences".
+           All three are in tests or comments; none changes what the client
+           does.
+
+The Go client is the one mosshi's own implementation replaces
+(docs/link-protocol.md, section 7), and it goes when that lands.

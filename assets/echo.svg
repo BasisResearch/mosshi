@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="ui-rounded, 'SF Pro Rounded', 'Nunito', -apple-system, 'Segoe UI', sans-serif">
+<rect width="760" height="380" fill="#fff"/>
+<text x="24" y="34" font-size="20" font-weight="800" fill="#3b2a33">Keystroke echo time</text>
+<text x="24" y="56" font-size="13" fill="#7a6b73">milliseconds, MacBook to a server about 120 ms away · median and 95th percentile · lower is better</text>
+<line x1="70" y1="300.0" x2="736" y2="300.0" stroke="#e9e4e7"/>
+<text x="62" y="304.0" font-size="12" fill="#7a6b73" text-anchor="end">0</text>
+<line x1="70" y1="258.9" x2="736" y2="258.9" stroke="#e9e4e7"/>
+<text x="62" y="262.9" font-size="12" fill="#7a6b73" text-anchor="end">100</text>
+<line x1="70" y1="217.8" x2="736" y2="217.8" stroke="#e9e4e7"/>
+<text x="62" y="221.8" font-size="12" fill="#7a6b73" text-anchor="end">200</text>
+<line x1="70" y1="176.7" x2="736" y2="176.7" stroke="#e9e4e7"/>
+<text x="62" y="180.7" font-size="12" fill="#7a6b73" text-anchor="end">300</text>
+<line x1="70" y1="135.6" x2="736" y2="135.6" stroke="#e9e4e7"/>
+<text x="62" y="139.6" font-size="12" fill="#7a6b73" text-anchor="end">400</text>
+<line x1="70" y1="94.5" x2="736" y2="94.5" stroke="#e9e4e7"/>
+<text x="62" y="98.5" font-size="12" fill="#7a6b73" text-anchor="end">500</text>
+<rect x="110.0" y="253.6" width="46" height="46.4" rx="6" fill="#e05f86" opacity="1"/>
+<text x="133.0" y="245.6" font-size="12" fill="#3b2a33" text-anchor="middle">113</text>
+<text x="133.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">mosshi</text>
+<rect x="166.0" y="248.2" width="46" height="51.8" rx="6" fill="#8c96a3" opacity="1"/>
+<text x="189.0" y="240.2" font-size="12" fill="#3b2a33" text-anchor="middle">126</text>
+<text x="189.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">ssh</text>
+<rect x="246.0" y="223.6" width="46" height="76.4" rx="6" fill="#e05f86" opacity="0.55"/>
+<text x="269.0" y="215.6" font-size="12" fill="#3b2a33" text-anchor="middle">186</text>
+<text x="269.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">mosshi</text>
+<rect x="302.0" y="106.5" width="46" height="193.5" rx="6" fill="#8c96a3" opacity="0.55"/>
+<text x="325.0" y="98.5" font-size="12" fill="#3b2a33" text-anchor="middle">471</text>
+<text x="325.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">ssh</text>
+<text x="166.0" y="334" font-size="12" fill="#7a6b73" text-anchor="middle">median</text>
+<text x="302.0" y="334" font-size="12" fill="#7a6b73" text-anchor="middle">95th percentile</text>
+<text x="234.0" y="360" font-size="14" font-weight="700" fill="#3b2a33" text-anchor="middle">After a 2-hour sleep</text>
+<rect x="443.0" y="251.1" width="46" height="48.9" rx="6" fill="#e05f86" opacity="1"/>
+<line x1="466.0" y1="251.9" x2="466.0" y2="250.3" stroke="#3b2a33" stroke-width="2"/>
+<line x1="459.0" y1="251.9" x2="473.0" y2="251.9" stroke="#3b2a33" stroke-width="2"/>
+<line x1="459.0" y1="250.3" x2="473.0" y2="250.3" stroke="#3b2a33" stroke-width="2"/>
+<text x="466.0" y="242.3" font-size="12" fill="#3b2a33" text-anchor="middle">117–121</text>
+<text x="466.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">mosshi</text>
+<rect x="499.0" y="248.6" width="46" height="51.4" rx="6" fill="#8c96a3" opacity="1"/>
+<line x1="522.0" y1="252.3" x2="522.0" y2="244.9" stroke="#3b2a33" stroke-width="2"/>
+<line x1="515.0" y1="252.3" x2="529.0" y2="252.3" stroke="#3b2a33" stroke-width="2"/>
+<line x1="515.0" y1="244.9" x2="529.0" y2="244.9" stroke="#3b2a33" stroke-width="2"/>
+<text x="522.0" y="236.9" font-size="12" fill="#3b2a33" text-anchor="middle">116–134</text>
+<text x="522.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">ssh</text>
+<rect x="579.0" y="218.8" width="46" height="81.2" rx="6" fill="#e05f86" opacity="0.55"/>
+<line x1="602.0" y1="220.7" x2="602.0" y2="217.0" stroke="#3b2a33" stroke-width="2"/>
+<line x1="595.0" y1="220.7" x2="609.0" y2="220.7" stroke="#3b2a33" stroke-width="2"/>
+<line x1="595.0" y1="217.0" x2="609.0" y2="217.0" stroke="#3b2a33" stroke-width="2"/>
+<text x="602.0" y="209.0" font-size="12" fill="#3b2a33" text-anchor="middle">193–202</text>
+<text x="602.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">mosshi</text>
+<rect x="635.0" y="151.5" width="46" height="148.5" rx="6" fill="#8c96a3" opacity="0.55"/>
+<line x1="658.0" y1="217.8" x2="658.0" y2="85.1" stroke="#3b2a33" stroke-width="2"/>
+<line x1="651.0" y1="217.8" x2="665.0" y2="217.8" stroke="#3b2a33" stroke-width="2"/>
+<line x1="651.0" y1="85.1" x2="665.0" y2="85.1" stroke="#3b2a33" stroke-width="2"/>
+<text x="658.0" y="77.1" font-size="12" fill="#3b2a33" text-anchor="middle">200–523</text>
+<text x="658.0" y="316" font-size="12" fill="#3b2a33" text-anchor="middle">ssh</text>
+<text x="499.0" y="334" font-size="12" fill="#7a6b73" text-anchor="middle">median</text>
+<text x="635.0" y="334" font-size="12" fill="#7a6b73" text-anchor="middle">95th percentile</text>
+<text x="567.0" y="360" font-size="14" font-weight="700" fill="#3b2a33" text-anchor="middle">40 sessions typing at once</text>
+</svg>

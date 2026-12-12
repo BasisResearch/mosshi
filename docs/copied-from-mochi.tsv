@@ -1,0 +1,58 @@
+# What mosshi copied from Mochi, and the bytes it came with (tools/sync_check.sh).
+#
+# mosshi was part of Mochi until the cutover (docs/provenance.md). Every file
+# here was copied from a Mochi workspace at change 617 of
+# https://mochi.kirancodes.me, byte for byte, with no edit.
+#
+# Columns, tab-separated:
+#   HERE    the path in mosshi
+#   THERE   the path it was copied from, in a Mochi workspace
+#   SHA256  the SHA-256 it was copied with
+#
+# Files mosshi wrote for itself (spec/lakefile.lean, spec/AxiomsCheck.lean,
+# spec/lean-toolchain, tools/sync_check.sh, docs/TCB.md, docs/provenance.md,
+# this manifest, README.md, LICENSE, .gitignore) are not listed: they were
+# never Mochi's.
+spec/Mochi/Link/Adapter.lean	spec/Mochi/Link/Adapter.lean	70b4eb314d4695172394ac58d4d4d2bae6cacc0b6f018d3b026b96a068773987
+spec/Mochi/Link/Defs.lean	spec/Mochi/Link/Defs.lean	373a3e3ac8381e3ba68ca2b188e1561cbe1c070685cd378473f6862b05092629
+spec/Mochi/Link/Impl.lean	spec/Mochi/Link/Impl.lean	d4da7173f7c2979fb13c3ff0197c18e7ee4607be295fa4a1f9e4613cb31ae1e4
+spec/Mochi/Link/Life.lean	spec/Mochi/Link/Life.lean	1d6699bb47e050212db5f75388dbed9bd6d1adfe61fcbf5e5d1199be23d85f51
+spec/Mochi/Link/Reasm.lean	spec/Mochi/Link/Reasm.lean	502d573274e3c76a6739d773ba926a142a30118965fd7d3529f48f5aeb229fb2
+spec/Mochi/Link/Ring.lean	spec/Mochi/Link/Ring.lean	167cbf3539a3a57bf5225ced487f6c6555b5aa9b7ba70e098eb61f4e4ce943a2
+spec/Mochi/Link/Send.lean	spec/Mochi/Link/Send.lean	cd84dfc60ad5dc1ceb2c03d815d49b624f154d96c26318e9367774455e440c7e
+spec/Mochi/Link/Spec.lean	spec/Mochi/Link/Spec.lean	e15cd9195d99cdf26a440bd4d2787b69b1d852139cb7ceb0f26eea7b5415d956
+spec/Mochi/Link/Stream.lean	spec/Mochi/Link/Stream.lean	fedc0a852a8c92f804a418327e95ad3527c53c0ac1a197eccaade0ddd78b9a5d
+spec/Mochi/Link/Timed.lean	spec/Mochi/Link/Timed.lean	7e6c07563912445155547ee1b499e2ebb80f39f91a1b88ca14d83d05fe8dbd57
+spec/Mochi/Link/WireBytes.lean	spec/Mochi/Link/WireBytes.lean	cc4175023b177402210e397fb9cc4a5259c9b54f901acf817fea420660f4f192
+spec/Mochi/Link/Wire.lean	spec/Mochi/Link/Wire.lean	d5de24c4f2d556e603bfdede660e37bf631166d8e3f2f1c93f3eff36871ab025
+spec/CoveLink.lean	spec/CoveLink.lean	fed115c52a123cb94ff126e72b0ece244359caa2b608babe425c5a6dff5a954f
+spec/CoveLink/Hold.lean	spec/CoveLink/Hold.lean	0db92a959b42b2ad8566ca09cd9d871597fb8f04f5882d9cc87585a74e50be08
+spec/CoveLink/Link.lean	spec/CoveLink/Link.lean	97a4e240884e7494a00c7c29b32780b28b499c955a220a023d946e62566269d5
+spec/CoveLink/Predict.lean	spec/CoveLink/Predict.lean	c360898216caa45f6e6be5d6c8931a5b31cda1aaeadb82e27377735ad4069797
+spec/CoveLink/Rpc.lean	spec/CoveLink/Rpc.lean	a4411359f0ccabe39e74950337beceb3276f826c1b4196faaf278457ba2eeb21
+spec/CoveLink/Sys.lean	spec/CoveLink/Sys.lean	03ac1c54dcaf465baefdd1fb1c44d67b53cf4b6645455eb9fd035b0d24f97524
+spec/CoveLink/TestRelay.lean	spec/CoveLink/TestRelay.lean	b13ad80ce7ee8e53df26f0c8125c55c5bcb311250a1b24944088a63af1c09d2f
+spec/CoveLink/Udp.lean	spec/CoveLink/Udp.lean	4e2a1ec58190cdb7b72afc667e0fc63b2fd27a394da3714acad2cbfd74531cc5
+spec/LinkShimTest.lean	spec/LinkShimTest.lean	6a17f39c94d35497f2d261efd70cb372e014c8c33f00c2c9c83b08d025da4e84
+spec/c/cove_link.c	spec/c/cove_link.c	cebc1d173cf4d201f54a0a384c7347d98f158f9ab2cee9f2db9896b7204c1046
+vendor/mochi-core/c/mochi_fs.c	spec/c/mochi_fs.c	d34c34408dec4538fa50702ac005d55ccc6ea6f7bac637b3a358ac1033707d21
+docs/link-protocol.md	docs/link-protocol.md	da44bbd1284cc340a2bb849a1a9073e2f6afa6256b8189f09e8cd99a9854cde9
+tools/cove_hold_test.sh	tools/cove_hold_test.sh	64a37d3d78694b2596a4c98abbb2d073dc12c3e629f1db374447db8335a55731
+tools/cove_link_air_test.sh	tools/cove_link_air_test.sh	aa499528c07555d2966627f8108b687875820aa3a751aecdcd83770c96022a04
+tools/cove_link_allow_test.sh	tools/cove_link_allow_test.sh	c2a26a1a1abbf31ff936c22de750ecad2a9bb10715a015d63e64bb9de9ab0129
+tools/cove_link_boxtest.sh	tools/cove_link_boxtest.sh	4dbc72eee415eb89a48cff7803801c88d0d71e46e56466fdf7f25b1ce96411e8
+tools/cove_link_echo.py	tools/cove_link_echo.py	fd5d044be44eafedb69975b0a55c4dbaa03e45dbc444da4227e8bc88cd2d7378
+tools/cove_link_forward_test.sh	tools/cove_link_forward_test.sh	ff35198296a1fc9c2f9d83f7297aba375dd107ffd9c05010490f8bb6baa75563
+tools/cove_link_matrix.sh	tools/cove_link_matrix.sh	8e1f67808f11f922c0a0ea3a5b689dcaa8db86e80e82276c2009cfb8b856f984
+tools/cove_link_mochi_test.sh	tools/cove_link_mochi_test.sh	9a1e483f2fd7eea48da67fbfadf90cc5eaaf32d7baf09ce18fe5266f028171de
+tools/cove_link_netns.sh	tools/cove_link_netns.sh	82aea737b766f7066d59dc27b71a3127a0bc4c1005f31e51772448824ab44ef7
+tools/cove_link_reboot_sim.sh	tools/cove_link_reboot_sim.sh	104398cce7b250bc104b7b58ed5fe3a351e2d13eb0819582d51b424301e048e4
+tools/cove_link_storm.py	tools/cove_link_storm.py	d2d3e4f5421f0ecc74441fd3d53f5807dc7a202a6fcce6805f3bad51e55884a5
+tools/cove_link_storm.sh	tools/cove_link_storm.sh	722226d97957ac301c90f0070e23dbbf07717d2ae5c4bea25e77cd65fbc7ec34
+tools/cove_link_tailnet.sh	tools/cove_link_tailnet.sh	c350775c9a13eafd86a08200321c93f959e79849c31ea297dba5063cbf253415
+tools/cove_link_tailnet_shape.sh	tools/cove_link_tailnet_shape.sh	071d1a9323be0348681146f9a1044eb32ec1405dd40672ec6ddd96d466b3173d
+tools/cove_link_test.sh	tools/cove_link_test.sh	2115517d31be0c7fe3c6d5b2083f169cae0ac9f83fcb0c7c1579cfdce38d25f2
+tools/cove_link_trace_hops.py	tools/cove_link_trace_hops.py	2c05146ddda185a7fcd6dba9dea657d3b14ef42ff44cc362a3726e8e24a7faad
+tools/cove_link_udp_test.sh	tools/cove_link_udp_test.sh	cf6cf0fefbd39bedcafea6f2cf00efbde5f3aeb62a7c505a539bb93936c7b48d
+tools/cove_ring_test.sh	tools/cove_ring_test.sh	04b8ff176b4e8bc421bbb805b3a772cc6a434f66d324e71363e2372d36a754d6
+tools/link_check.py	tools/link_check.py	1c30455b31884eca2844e2adaf6ae74396e53398acb9196e7d8843352f784389
