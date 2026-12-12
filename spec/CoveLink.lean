@@ -759,7 +759,7 @@ def cmdSend (sess text : String) (id? : Option Nat) : IO Unit := do
 
 
 def usage : String :=
-  "usage: mosshi hook <Event> [--harness codex] | codex start|delete <session> [<cwd>] | opencode start|delete <session> [<cwd>] | watch <session> | probe <session> | send <session> <text> [--id N] | status <session> <id> | fail <session> <id> | expire <session> <seconds> | hold <session> [--cwd D] [--size RxC] [--tcp ADDR:PORT] -- <cmd...> | attach <session> | attach --host H [--addr IP] [--port N] [--cwd D] [--create] [--predict auto|on|off|force] <session> [-- cmd...] | daemon [--bind IP] [--port N] | linkd H [--addr IP] [--port N] | allowed <tailnet-ip> | reach --host H [--addr IP] [--port N] [--ms N] | forward --host H [--addr IP] [--port N] --listen PORT --to ADDR:PORT | ls"
+  "usage: mosshi hook <Event> [--harness codex] | codex start|delete <session> [<cwd>] | opencode start|delete <session> [<cwd>] | watch <session> | probe <session> | send <session> <text> [--id N] | status <session> <id> | fail <session> <id> | expire <session> <seconds> | hold <session> [--cwd D] [--size RxC] [--tcp ADDR:PORT] -- <cmd...> | attach <session> | attach HOST [--session S] [--predict auto|on|off|force] [-- cmd...] | attach --host H [--addr IP] [--port N] [--cwd D] [--create] [--predict auto|on|off|force] <session> [-- cmd...] | daemon [--bind IP] [--port N] | linkd H [--addr IP] [--port N] | allowed <tailnet-ip> | reach --host H [--addr IP] [--port N] [--ms N] | forward --host H [--addr IP] [--port N] --listen PORT --to ADDR:PORT | ls"
 
 end CoveLink
 

@@ -105,3 +105,10 @@ reached through `mosshi selftest relay`, the daemons' loss injection
 `tools/link_check.py` is the brute-force checker of the statements in
 `spec/Mochi/Link/Spec.lean`; it is a second opinion about the model, and
 nothing depends on it at run time.
+
+Three of the scripts check this project's own claims rather than its behaviour,
+so that a promise written down is a promise something fails on:
+`tools/tcb_files_check.sh` (this document's list of trusted files is the set of
+trusted files), `tools/sync_check.sh` (what mosshi vendors from Mochi still
+matches Mochi) and `tools/readme_check.sh` (the README's commands name things
+that exist and that the program accepts).

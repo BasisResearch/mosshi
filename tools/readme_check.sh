@@ -1,31 +1,37 @@
 #!/bin/sh
-# Does the README name things that exist, and commands the program accepts?
+# Does the README name things that exist, and commands that work?
 #
 #   tools/readme_check.sh
 #
-# The rule this exists for: never publish a command that does not work. Reading
-# the README and trying its commands is how that is checked on the day someone
-# remembers to; this checks the mechanical part of it on demand, and keeps
-# working after a rename because it reads the program's name out of
-# spec/lakefile.lean rather than knowing it.
+# The rule this exists for: never publish a command that does not work. Trying
+# the README's commands by hand is how that gets checked on the day someone
+# remembers to; this checks the mechanical part on demand, and keeps working
+# after a rename because it reads the program's name out of spec/lakefile.lean
+# rather than knowing it.
 #
-# What it checks, in the README's Setup and Building sections:
+# In the README's Setup and Building sections it checks:
 #
 #  1. every image the README shows is a file that is here;
-#  2. every path named in a command is a file or directory that is here;
+#  2. every path named in a command is a file or directory that is here,
+#     `cp` sources included;
 #  3. every `lake exe TARGET` names a target the lakefile has;
-#  4. every subcommand and every --option handed to the program is one the
+#  4. every script is given at least as many arguments as its own `usage:` line
+#     says it needs. This is the one that matters most: the Setup section used
+#     to say `sh go/cove-remote/install-linux.sh` with no arguments, for a
+#     script whose first line is `host=${1:?usage: ...}`, and "the file exists"
+#     is happy with that;
+#  5. every subcommand and every --option handed to the program is one the
 #     program advertises in its own top-level usage (skipped, loudly, if it is
-#     not built). A hit means one of the two is wrong, and it is not always the
-#     README: it caught mosshi advertising only the old `attach` forms after the
-#     positional form was implemented;
-#  5. the versions in the Requirements table are the versions actually pinned,
-#     in spec/lean-toolchain and in the client's go.mod. A README that asks for
-#     an older Go than go.mod accepts is a README whose build instructions fail.
+#     not built). A hit means one of the two is wrong and it is not always the
+#     README: this caught mosshi advertising only the old `attach` forms after
+#     the positional form was implemented;
+#  6. the versions in the Requirements table are the versions actually pinned,
+#     in spec/lean-toolchain and in the client's go.mod. A README asking for an
+#     older Go than go.mod accepts is a README whose build instructions fail.
 #
-# What it does not check: whether the Setup commands work. They need a tailnet,
-# a second machine and a daemon running on it. tools/README.md says which
-# suites run unaided, and those are the ones to run.
+# What it does not check: whether the Setup commands do their job. They need a
+# tailnet, a second machine and a daemon on it. tools/README.md says which
+# suites run unaided; those are the ones to run.
 #
 # Exit 0 when nothing printed but the last line, 1 when something did, 2 if it
 # could not check at all.
@@ -47,6 +53,23 @@ bin=spec/.lake/build/bin/$exe
 usage=""
 if [ -x "$bin" ]; then usage=$("$bin" 2>&1 || true); fi
 
+# How many arguments does a script say it needs? Its own usage line, counting
+# the words after its name that are neither optional ([...]) nor options (-...).
+needs() {
+  f=$1; base=${f##*/}
+  sed -n "s/.*[Uu]sage: *$base //p" "$f" 2>/dev/null | head -1 > "$work/u" || true
+  [ -s "$work/u" ] || { echo 0; return; }
+  n=0
+  for w in $(cat "$work/u"); do
+    case $w in
+      \[*) break ;;
+      -*) ;;
+      *) n=$((n + 1)) ;;
+    esac
+  done
+  echo "$n"
+}
+
 # 1. the images
 grep -o 'src="[^"]*"' README.md | sed 's/src="//;s/"//' > "$work/imgs" || true
 while IFS= read -r p; do
@@ -55,31 +78,46 @@ while IFS= read -r p; do
   [ -f "$p" ] || say "shows an image that is not here: $p"
 done < "$work/imgs"
 
-# 2-4. the Setup and Building commands
+# 2-5. the Setup and Building commands. `&&` and `;` chains are split, so each
+# command in a line is checked rather than only the first.
 awk '
   /^## / { want = ($0 ~ /Setup/ || $0 ~ /Building/) ? 1 : 0 }
   want && /^```/ { infence = !infence; next }
   want && infence { print }
-' README.md > "$work/cmds"
+' README.md | sed 's/ *&& */\n/g; s/ *; */\n/g' > "$work/cmds"
 
-# `cd` inside a block moves where later commands in that block resolve, so this
-# tracks it rather than resolving everything from the root. Redirected, not
-# piped: a pipe would run the loop in a subshell and throw the findings away.
 cwd=.
 while IFS= read -r line; do
   [ -n "$line" ] || continue
+  case $line in \#*) continue ;; esac
   # shellcheck disable=SC2086
   set -- $line
   case $1 in
     cd)
-      for d in $2; do :; done
       if [ -d "$cwd/$2" ]; then cwd=$cwd/$2
       elif [ -d "$2" ]; then cwd=$2
       else say "says \`cd $2\`, which is not a directory"; fi ;;
+    cp | mv)
+      src=${2:-}
+      [ -n "$src" ] || continue
+      if [ ! -e "$cwd/$src" ] && [ ! -e "$src" ]; then
+        say "copies a file that is not here: $src"
+      fi ;;
     sh | bash | python3 | python)
       p=${2:-}
       [ -n "$p" ] || continue
-      if [ ! -f "$cwd/$p" ] && [ ! -f "$p" ]; then say "runs a file that is not here: $p"; fi ;;
+      found=""
+      [ -f "$cwd/$p" ] && found=$cwd/$p
+      [ -z "$found" ] && [ -f "$p" ] && found=$p
+      if [ -z "$found" ]; then
+        say "runs a file that is not here: $p"
+      else
+        want=$(needs "$found")
+        shift 2
+        if [ "$want" -gt "$#" ]; then
+          say "runs \`$p\` with $# argument(s); its own usage line needs $want"
+        fi
+      fi ;;
     lake)
       if [ "${2:-}" = exe ]; then
         grep -qx "${3:-}" "$work/targets" ||
@@ -89,7 +127,7 @@ while IFS= read -r line; do
       [ -f "$cwd/go.mod" ] || say "runs \`$line\` where there is no go.mod ($cwd)" ;;
     "$exe")
       if [ -z "$usage" ]; then
-        say "note: $bin is not built, so \`$line\` was not checked against its usage (run lake build first)"
+        say "note: $bin is not built, so \`$line\` was not checked against its usage (lake build first)"
       else
         sub=${2:-}
         case $sub in -*) sub="" ;; esac
@@ -107,7 +145,7 @@ while IFS= read -r line; do
   esac
 done < "$work/cmds"
 
-# 5. the Requirements table against what is pinned
+# 6. the Requirements table against what is pinned
 want_lean=$(sed 's#.*/lean4:##' spec/lean-toolchain)
 grep -q "$want_lean" README.md ||
   say "does not name the pinned Lean version ($want_lean, spec/lean-toolchain)"

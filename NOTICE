@@ -34,9 +34,12 @@ go/cove-remote/
            golang.org/x/term (BSD-3-Clause), none of which mosshi
            redistributes -- go.mod and go.sum name them and the build
            fetches them.
-  Changes: three, each in docs/provenance.md, "The deliberate divergences".
-           All three are in tests or comments; none changes what the client
-           does.
+  Changes: yes, and it is no longer a copy of that commit. It arrived as one,
+           then two test portability fixes and a comment were made here, and
+           at the cutover on 2026-12-12 the work done on the client after
+           Mochi change 617 was brought over: ten new files, nine changed.
+           mosshi is where it is developed now. docs/provenance.md, "The Go
+           client", is the account.
 
 The Go client is the one mosshi's own implementation replaces
 (docs/link-protocol.md, section 7), and it goes when that lands.

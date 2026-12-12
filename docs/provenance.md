@@ -11,26 +11,42 @@ becomes the one that matters.
 
 ## The recorded change
 
-Everything mosshi took from Mochi was copied from a Mochi workspace at
+mosshi was copied out of a Mochi workspace at
 
 > **change 617** of <https://mochi.kirancodes.me> (project `mochi`)
 
-byte for byte, with no edit. `docs/copied-from-mochi.tsv` is the per-file record
-— the path here, the path there, and the SHA-256 it came with — and
-`tools/sync_check.sh` is how you check it:
+byte for byte, with no edit. 43 files came over: the protocol and its proofs
+(`spec/Mochi/Link/*`), the program (`spec/CoveLink.lean`, `spec/CoveLink/*`), the
+C shim (`spec/c/cove_link.c`) and its test (`spec/LinkShimTest.lean`), the
+vendored `mochi_fs.c`, `docs/link-protocol.md`, and `tools/`.
+
+**That was the starting point, not the state today.** At the cutover on
+2026-12-12 mosshi became the source of truth: the rename from `cove-link` to
+`mosshi` was applied here, and the work done on the link after change 617 was
+brought over. 25 of those 43 files have been edited here since, and Mochi's
+copies are going (step 4 below). So most of them are not copies any more — they
+are mosshi's.
+
+`docs/copied-from-mochi.tsv` records all 43 with the bytes they came with, and a
+`GUARD` column saying which still have to match Mochi:
+
+| `GUARD` | What it means |
+|---|---|
+| `keep` | Vendored, not mosshi's to diverge. One file: `vendor/mochi-core/c/mochi_fs.c`. `tools/sync_check.sh` fails on any drift. |
+| `origin` | Came from Mochi at change 617 and is mosshi's own now. Recorded, not checked — editing it is the normal thing to do. |
 
 ```
-tools/sync_check.sh                # every copy still has the bytes it was copied with
-tools/sync_check.sh MOCHI_WS       # ... and Mochi has not moved them since
+tools/sync_check.sh                # the guarded copies still have their bytes
+tools/sync_check.sh MOCHI_WS       # ... and Mochi has not moved them either
 ```
 
 where `MOCHI_WS` is `ws/<name>` from
 `mochi workspace new <name> --base head --remote https://mochi.kirancodes.me`.
 
-43 files were copied: the protocol and its proofs (`spec/Mochi/Link/*`), the
-program (`spec/CoveLink.lean`, `spec/CoveLink/*`), the C shim
-(`spec/c/cove_link.c`) and its test (`spec/LinkShimTest.lean`), the vendored
-`mochi_fs.c`, `docs/link-protocol.md`, and `tools/`.
+Before the cutover this script checked all 43. Keeping it that way afterwards
+would have meant 25 failures that were all expected and one that was not, which
+is a check whose output you learn to skip — so the guard column is what it reads
+now, and the one file that genuinely must match is the one it reports on.
 
 The directory layout was kept as Mochi had it — `spec/`, `tools/`, `docs/` at
 the root — so that every copied file works unchanged. The test scripts find the
@@ -47,6 +63,19 @@ rest of the fork is kitty, and is not mosshi's.
 It is the client version 1 replaces (`docs/link-protocol.md` §7, "Go leaves
 entirely once version 1 replaces `cove-remote`"). It is here because Cove runs
 it today.
+
+**It is no longer that commit.** It arrived as one; then the two test
+portability fixes and the comment below were made here; then at the cutover the
+client's own post-617 development came over — ten new files
+(`link.go`, `linkclient.go`, `linkcarrier.go`, `mux.go`, `muxserve.go`,
+`fg.go`, `netwatch_linux.go`, `netwatch_darwin.go` and two tests) and nine
+changed. mosshi is where the client is developed now; the kitty fork is where it
+came from. It is still a standalone Go module that links no code from kitty —
+its only dependencies are `github.com/creack/pty` and `golang.org/x/sys` and
+`golang.org/x/term`, and `procs_darwin.go`'s `cgo` is macOS-only.
+
+It is also off the delivery path: it execs `mosshi attach`, and `cove-remote
+hold` only waits.
 
 ## Written here, never Mochi's
 
@@ -74,12 +103,14 @@ is mosshi's own, and if Mochi's ever changed, mosshi's would not follow it there
 Mochi still names no holder; that is being raised there separately, and is not
 mosshi's to change.
 
-## The deliberate divergences
+## The three changes that should go back to the kitty fork
 
-Three, all in `go/cove-remote/`: two portability fixes in its tests and one
-comment. None changes what the client does. They are listed here because mosshi's
-`go/cove-remote/` is otherwise commit `9a78822c8` as it stands, and because the
-first two should go back to the kitty fork.
+These were made here, before the cutover brought the client's own development
+over, and they are the ones the fork still wants: two portability fixes in the
+tests and one comment. None changes what the client does. The first two are why
+"the Go tests pass" is true on Linux at all — before them the suite failed, or
+could not build, on a difference between two shells and on a missing git
+repository.
 
 1. **`send_test.go`, `TestLocalSendTypesTextThenEnter`.** The test ran `od`
    inside the pty and asserted on a real carriage return, which is what the
@@ -124,26 +155,28 @@ prints what has moved. After it, **mosshi's copy is the one that matters** and
 Mochi's link files go.
 
 Kiran started the cutover on 2026-12-12, together with the decisions to publish
-as `github.com/BasisResearch/mosshi` under Apache-2.0. What it needs, in order:
+as `github.com/BasisResearch/mosshi` under Apache-2.0.
 
-1. The user-facing rename in the code — `cove-link` to `mosshi`, the daemon to
+1. **Done.** The user-facing rename — `cove-link` to `mosshi`, the daemon to
    `mosshid`, the nameplate "⇄ mosshi", with the `hosts` keyword `link` kept as
-   an alias — applied **here**, in this project, by the agent `link`, along with
-   its changes made after change 617. mosshi is the source of truth from that
-   point, so the rename happens here once rather than in Mochi and again here.
-2. `docs/copied-from-mochi.tsv` regenerated, and this file's record of the
-   recorded change rewritten, because after step 1 most of these files are no
-   longer copies: they are mosshi's, and the manifest should say so for the ones
-   that still match and stop claiming it for the ones that do not.
-3. The box project deployed and the GitHub mirror enabled — which is the moment
-   mosshi is public, and is Kiran's click. The deploy alone publishes it: clone,
-   pull and the forge take no token.
-4. Mochi's link files removed from Mochi, in one change that says this file is
-   where they went.
+   an alias — applied here rather than in Mochi and again here, along with the
+   link's changes made after change 617.
+2. **Done.** `docs/copied-from-mochi.tsv` regenerated with its `GUARD` column,
+   and this file rewritten, so that nothing claims to be a copy of Mochi that is
+   not one.
+3. **Partly done.** mosshi is public at
+   <https://github.com/BasisResearch/mosshi>, pushed directly as a single
+   commit. The box project and the hourly mirror are **on hold**: the mirror
+   exports the Mochi store's history, which would not match that commit, and how
+   to join the two is undecided. Until that is settled, GitHub is where mosshi
+   is, and this project's store is not served.
+4. **Not done.** Mochi's link files removed from Mochi, in one change that says
+   this file is where they went.
 
-**Until step 1 lands, this project still says `cove-link` everywhere**, because
-it is change 617 and the rename came after. That is not a bug here, and renaming
-it by hand in this project would collide with step 1.
+A thing worth knowing about step 3: deploying the project on the Mochi server
+would publish it too, with no GitHub involved, because clone, pull and the forge
+take no token. It was not the GitHub push that was the decision to publish — it
+was publishing at all, and either route is that decision.
 
 ## One wrinkle in the mirror: executable bits
 

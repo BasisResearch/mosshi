@@ -26,8 +26,9 @@ its own tests" means.
 
 | Test | What it covers | About |
 |---|---|---|
-| `sh tools/sync_check.sh` | every file copied from Mochi still has the bytes it was copied with | instant |
+| `sh tools/sync_check.sh` | the files mosshi vendors from Mochi still have the bytes they were copied with (`docs/copied-from-mochi.tsv`, `GUARD` column) | instant |
 | `sh tools/tcb_files_check.sh` | `docs/TCB.md` names every trusted file, and every file it names exists | instant |
+| `sh tools/readme_check.sh` | the README's images and paths exist, its commands are ones the program advertises and are given the arguments its scripts need, and its Requirements are the pinned versions | instant |
 | `python3 tools/link_check.py all` | the statements in `spec/Mochi/Link/Spec.lean`, brute-forced on random schedules — and 14 deliberately broken variants, each of which must be caught | ~3 s |
 | `sh tools/cove_link_allow_test.sh` | who the host daemon admits, against a stand-in `tailscale` | instant |
 | `sh tools/cove_link_test.sh` | L2, the harness adapter: typed send, the commit point, expiry, dedup (needs `jq`) | ~2 s |

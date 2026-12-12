@@ -41,12 +41,14 @@ The Go client in `go/cove-remote` is not proved either, but no byte you type pas
 
 mosshi runs between machines on the same [Tailscale](https://tailscale.com) tailnet. Each server runs the daemon `mosshid`. The daemon admits only the tailnet users and devices on its allowlist.
 
-<!-- VERIFY after the rename lands in this tree: exact install and attach commands. -->
+Build mosshi on both machines (see [Building](#building-and-running-tests)), which gives `spec/.lake/build/bin/mosshi`.
 
-On a server (Linux):
+On the server, write an allowlist from the example and install the daemon as a per-user service:
 
 ```
-sh go/cove-remote/install-linux.sh
+cp tools/mosshi/allow.example allow
+$EDITOR allow
+sh tools/mosshi/mosshid-install.sh spec/.lake/build/bin/mosshi allow "$(tailscale ip -4)"
 ```
 
 On your laptop, attach to a session on that server:
