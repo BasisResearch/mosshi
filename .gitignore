@@ -1,8 +1,8 @@
 # Lake's build outputs
 .lake/
 # the Go client's build outputs (`go build` names the binary after its module's
-# last path element, `remote`, unless told otherwise; install-linux.sh asks for
-# cove-remote)
+# last path element, `remote`, unless told otherwise; the kitty fork's installer
+# asks for cove-remote)
 /go/cove-remote/remote
 /go/cove-remote/cove-remote
 /go/cove-remote/cove-remote-linux-*

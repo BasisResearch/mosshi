@@ -124,17 +124,12 @@ repository.
    git repository, and `go build` fails ("error obtaining VCS status") rather
    than skipping the stamp when it finds git but no repository. A test binary has
    no use for the stamp.
-3. **`install-linux.sh`, the header only.** Its usage lines said
-   `cove/remote/install-linux.sh HOST`, a path that exists in the kitty fork and
-   not here, run in a way a clone cannot (see the executable-bit section below).
-   They now say `sh install-linux.sh HOST`. The header also now says the thing
-   that matters to a reader of mosshi: **this script does not work from a mosshi
-   checkout.** It cross-builds into `../bin` and copies kitty's terminfo from
-   `../../terminfo/x/xterm-kitty`, and neither exists beside `go/cove-remote/`.
-   It is the fork's installer, kept with the client it installs; run it from the
-   fork. Nothing below the header was touched — making it work here would mean
-   either carrying kitty's terminfo or changing the script, and the client it
-   installs is leaving anyway.
+3. **`install-linux.sh`, removed.** The kitty fork's installer for this client
+   cross-builds into `../bin` and copies kitty's terminfo from
+   `../../terminfo/x/xterm-kitty`, neither of which exists beside
+   `go/cove-remote/`, so it could not run from a mosshi checkout. It stays in
+   the kitty fork (`cove/remote/install-linux.sh`), where it works; mosshi's
+   setup is `tools/mosshi/mosshid-install.sh`.
 
 ## The shared core
 
@@ -181,8 +176,7 @@ was publishing at all, and either route is that decision.
 ## One wrinkle in the mirror: executable bits
 
 Mochi does not record the executable bit, so `mogi export` writes every file as
-mode `100644` and a `git clone` of the mirror has `tools/*.sh` and
-`go/cove-remote/install-linux.sh` not executable. Run the scripts as `sh
+mode `100644` and a `git clone` of the mirror has `tools/*.sh` not executable. Run the scripts as `sh
 tools/<name>.sh`, which is how their own usage lines read, rather than
 `./tools/<name>.sh`. In a mosshi workspace checked out of the store the bit is
 not there either; only a checkout made some other way has it.
