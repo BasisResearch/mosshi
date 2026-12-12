@@ -35,6 +35,8 @@ Further proofs connect the running code to the model. The wire format decodes ba
 
 Two parts are trusted without proof. A small C file handles what Lean can't (ptys, sockets, `poll`). `docs/TCB.md` states its contract function by function, with a test for each. Encryption and peer authentication come from WireGuard via Tailscale, and WireGuard has its own published proof. Section 8 of `docs/link-protocol.md` gives the full account.
 
+The Go client in `go/cove-remote` is not proved either, but no byte you type passes through it. It chooses between mosshi and ssh, then replaces itself with `mosshi attach`, which is Lean. A bug in the Go client can therefore pick the wrong host, session or command. It can't lose or repeat a byte. When the client falls back to plain ssh, every byte does pass through Go, and mosshi's guarantees don't apply.
+
 ## Setup
 
 mosshi runs between machines on the same [Tailscale](https://tailscale.com) tailnet. Each server runs the daemon `mosshid`. The daemon admits only the tailnet users and devices on its allowlist.
