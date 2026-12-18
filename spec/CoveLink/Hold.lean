@@ -117,6 +117,30 @@ def sliceFrames (stream : Nat) (t : BTx) (o n : Nat) : List Wire.Frame := Id.run
     p := p + k
   return fs.toList
 
+
+/-- Existing semantics for a data burst, possibly with a trailing acknowledgement. -/
+def burstMsg (seq stream : Nat) (t : BTx) (o n : Nat) (extra : List Wire.Frame) :=
+  msgBytes seq (sliceFrames stream t o n ++ extra)
+
+def burstFast (seq stream : Nat) (t : BTx) (o n : Nat) (extra : List Wire.Frame) :=
+  if 0 < n ∧ n ≤ chunk ∧ extra = [] then
+    Wire.dataMsgFast stream t.lo seq o (t.slice o n)
+  else msgBytes seq (sliceFrames stream t o n ++ extra)
+
+@[csimp] theorem useBurstFast : @burstMsg = @burstFast := by
+  funext seq stream t o n extra
+  unfold burstMsg burstFast
+  split
+  · rename_i h
+    obtain ⟨hn, hk, rfl⟩ := h
+    have one : (n + chunk - 1) / chunk = 1 := by unfold chunk at *; omega
+    rw [Wire.dataMsgFast_eq, List.append_nil]
+    have eq : sliceFrames stream t o n = [.data 0 stream t.lo o (t.slice o n).data.toList] := by
+      simp [sliceFrames, Nat.ne_of_gt hn, one, Nat.min_eq_right hk]
+    rw [eq]
+    rfl
+  · rfl
+
 /-- Split a byte buffer into whole messages (decoded) and the rest. -/
 partial def drain (buf : ByteArray) (acc : Array Wire.Datagram := #[]) : Array Wire.Datagram × ByteArray :=
   if buf.size < 4 then (acc, buf) else
@@ -398,7 +422,7 @@ def retransmit (tx : BTx) (seq now : Nat) (c : Client) (timeout : Bool) : IO Cli
   -- conservation alone made a 5 MB download five times slower.)
   let n0 := if timeout then resend else if c.holeNow && c.srtt ≥ 100 then min (16 * 1024) (max (2 * chunk) c.adv) else 16 * 1024
   let n := min n0 (tx.hi - from_)
-  enqueue c (msgBytes seq (sliceFrames streamOut tx from_ n))
+  enqueue c (burstMsg seq streamOut tx from_ n [])
   let fresh := c.acked ≥ c.recover
   -- One window cut per loss episode (NewReno): not again while recovering.
   let ss := if fresh then max (64 * 1024) (c.cwnd / 2) else c.ssthresh
@@ -434,7 +458,7 @@ def pump (tx : BTx) (exitCode : Option Nat) (seq now : Nat) (c : Client) : IO Cl
     let n := if from_ < upto then upto - from_ else 0
     if c.acked ≥ c.sent then c := { c with rtxAt := now + c.rtx }
     let ackFs : List Wire.Frame := match c.owed with | some (i, k, _) => [.ack 0 streamIn i k] | none => []
-    enqueue c (msgBytes seq (sliceFrames streamOut tx from_ n ++ ackFs))
+    enqueue c (burstMsg seq streamOut tx from_ n ackFs)
     c := { c with owed := none }
     if c.probe.isNone && n > 0 then c := { c with probe := some (from_ + n, now) }
     c := { c with sent := from_ + n }

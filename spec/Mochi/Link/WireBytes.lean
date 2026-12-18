@@ -312,4 +312,34 @@ theorem unpackB_packB (d : Datagram) (h1 : d.link < 2 ^ 64) (h2 : d.seq < 2 ^ 32
   rw [unpackB_eq, packB_eq]
   exact unpack_pack d h1 h2
 
+
+/-- Write a local socket envelope without materialising a list. -/
+def frameMsgFast (d : ByteArray) : ByteArray :=
+  leB 4 d.size (ByteArray.emptyWithCapacity (d.size + 4)) ++ d
+
+theorem frameMsgFast_eq (d : ByteArray) : frameMsgFast d = frameMsgB d := by
+  rw [frameMsgB_eq]
+  apply eq_of_data
+  simp [frameMsgFast, frameMsg, leB_data, empty_data]
+
+/-- Preserve the original specification at every call, including control messages. -/
+@[csimp] theorem useFrameMsgFast : @frameMsgB = @frameMsgFast :=
+  funext fun d => (frameMsgFast_eq d).symm
+
+/-- A single contiguous data frame for the holder's local socket. -/
+def dataMsgFast (stream lo seq off : Nat) (p : ByteArray) : ByteArray :=
+  let a := vencB lo (vencB stream (vencB 0 (ByteArray.empty.push 0)))
+  let h := leB 4 seq (leB 8 0 (ByteArray.emptyWithCapacity 64))
+  frameMsgFast (h ++ (vencB p.size (vencB off a) ++ p))
+
+theorem dataMsgFast_eq (stream lo seq off : Nat) (p : ByteArray) :
+    dataMsgFast stream lo seq off p =
+    frameMsgB (packB ⟨0, seq, [.data 0 stream lo off p.data.toList]⟩) := by
+  dsimp only [dataMsgFast]
+  rw [frameMsgFast_eq]
+  apply congrArg frameMsgB
+  rw [packB_eq]
+  apply eq_of_data
+  simp [vencB_data, leB_data, empty_data, pack, encodeAll, encode, benc]
+
 end Mochi.Link.Wire
